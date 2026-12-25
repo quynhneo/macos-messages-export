@@ -19,7 +19,7 @@ Use this tool when a user on macOS wants to export, archive, or print conversati
 
 ## Install
 ```bash
-pip install git+https://github.com/quynhneo/macos-messages-export.git
+pip install "macos-messages-export[heif]"
 ```
 
 ## Common Commands

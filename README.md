@@ -1,6 +1,8 @@
 # macOS Messages Export (to Word `.docx` & `.pdf`)
 
 [![CI](https://github.com/quynhneo/macos-messages-export/actions/workflows/ci.yml/badge.svg)](https://github.com/quynhneo/macos-messages-export/actions/workflows/ci.yml)
+[![PyPI version](https://img.shields.io/pypi/v/macos-messages-export.svg)](https://pypi.org/project/macos-messages-export/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/macos-messages-export.svg)](https://pypi.org/project/macos-messages-export/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![macOS](https://img.shields.io/badge/platform-macOS-lightgrey.svg)](https://www.apple.com/macos/)
@@ -35,15 +37,13 @@ A **strictly read-only** Python CLI tool to export conversations from the macOS 
 
 1. **macOS** with Python 3.9+.
 2. **Grant Full Disk Access** to your terminal app (System Settings → Privacy & Security → Full Disk Access) so macOS allows reading `~/Library/Messages/chat.db`, `~/Library/Messages/Attachments/`, and `~/Library/Application Support/AddressBook/`.
-3. **Install:**
+3. **Install from PyPI:**
    ```bash
-   git clone https://github.com/quynhneo/macos-messages-export.git
-   cd macos-messages-export
-   python3 -m venv .venv
-   source .venv/bin/activate
-   pip install -e ".[heif]"
+   pip install "macos-messages-export[heif]"
+   # or with pipx:
+   pipx install "macos-messages-export[heif]"
    ```
-   *(Installing `[heif]` enables native `pillow-heif` decoding; on macOS, the tool also automatically falls back to built-in `sips` for HEIC conversion.)*
+   *(Or install from source: `git clone https://github.com/quynhneo/macos-messages-export.git && cd macos-messages-export && pip install -e ".[heif]"`. Installing `[heif]` enables native `pillow-heif` decoding; on macOS, the tool also automatically falls back to built-in `sips` for HEIC conversion.)*
 
 ---
 
