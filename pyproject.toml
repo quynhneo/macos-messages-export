@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=64.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "macos-messages-export"
+version = "0.1.0"
+description = "Read-only macOS Messages (iMessage, SMS, RCS, iCloud) exporter to Word (.docx) and PDF with contacts, photos, inline replies, and Tapback reactions."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+keywords = [
+    "macos",
+    "messages",
+    "imessage",
+    "sms",
+    "icloud",
+    "docx",
+    "pdf",
+    "export",
+    "backup",
+    "sqlite",
+    "cli",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Environment :: MacOS X",
+    "Intended Audience :: End Users/Desktop",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+    "Topic :: Utilities",
+]
+dependencies = [
+    "python-docx>=1.1.0",
+    "Pillow>=10.0.0",
+    "reportlab>=4.0.0,<5.0.0; python_version < '3.10'",
+    "reportlab>=4.0.0; python_version >= '3.10'",
+]
+
+[project.optional-dependencies]
+heif = ["pillow-heif>=0.16.0"]
+dev = ["pytest>=7.0", "pypdf>=4.0"]
+
+[project.urls]
+Homepage = "https://github.com/quynhneo/macos-messages-export"
+Repository = "https://github.com/quynhneo/macos-messages-export"
+Issues = "https://github.com/quynhneo/macos-messages-export/issues"
+
+[project.scripts]
+imessage-export = "imessage_export.cli:main"
+macos-messages-export = "imessage_export.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["imessage_export*"]
